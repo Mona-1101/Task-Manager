@@ -22,5 +22,21 @@ const protectRoute = async (req, res, next) => {
     }
   } catch (error) {
     console.log(error);
+    return res
+      .status(401)
+      .json({ staus: false, message: "Not authorised. Try login again." });
   }
 };
+
+const isAdminRoute = (req, res, next) => {
+  if (req.user && req.user.isAdmin) {
+    next();
+  } else {
+    return res.status(401).json({
+      status: false,
+      message: "Not authorised as Admin. Try login as Admin.",
+    });
+  }
+};
+
+export { isAdminRoute, protectRoute };
