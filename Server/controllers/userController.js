@@ -1,3 +1,4 @@
+import Notice from "../models/notification.js";
 import User from "../models/user.js";
 import { createJWT } from "../utils/index.js";
 
@@ -92,10 +93,29 @@ export const logoutUser = async (req, res) => {
 
 export const getTeamList = async (req, res) => {
   try {
+    const users = await User.find().select("name title role isActive");
+
+    res.status(200).json(users);
   } catch (error) {
     return res.status(400).json({ staus: false, message: error.message });
   }
 };
+
+export const getNotificationsList = async (req, res) => {
+  try {
+    const { userId } = req.user;
+
+    const notice = await Notice.findOne({
+      team: userId,
+      isRead: { $nin: [userId] },
+    }).populate("task", "title");
+
+    res.status(201).json(notice);
+  } catch (error) {
+    return res.status(400).json({ staus: false, message: error.message });
+  }
+};
+
 // export const registerUser = async (req, res) => {
 //   try {
 //   } catch (error) {
