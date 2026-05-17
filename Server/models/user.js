@@ -3,7 +3,7 @@ import mongoose, { Schema } from "mongoose";
 
 const userSchema = new Schema(
   {
-    user: { type: String, required: true },
+    // user: { type: String, required: true },
     title: { type: String, required: true },
     role: { type: String, required: true },
     email: { type: String, required: true, unique: true },

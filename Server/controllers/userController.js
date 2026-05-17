@@ -6,7 +6,13 @@ export const registerUser = async (req, res) => {
   try {
     const { name, email, password, isAdmin, role, title } = req.body;
 
-    /* Add test case if one of these values are missing */
+    //Validate required fields
+    if (!name || !email || !password) {
+      return res.status(400).json({
+        status: false,
+        message: "Please provide all required fields",
+      });
+    }
 
     const userExist = await User.findOne({ email: email });
 
@@ -26,15 +32,25 @@ export const registerUser = async (req, res) => {
       title,
     });
 
-    if (user) {
-      isAdmin ? createJWT(res, user._id) : null;
-      user.password = undefined;
-      res.status(200).json(user);
-    } else {
+    if (!user) {
       return res
         .status(400)
         .json({ staus: false, message: "Invalid user data!" });
     }
+
+    if (isAdmin) {
+      createJWT(res, user._id);
+    }
+
+    // user.password = undefined;
+
+    const userResponse = user.toObject();
+    delete userResponse.password;
+
+    return res.status(200).json({
+      status: true,
+      userResponse,
+    });
   } catch (error) {
     return res.status(400).json({ staus: false, message: error.message });
   }
@@ -45,10 +61,19 @@ export const loginUser = async (req, res) => {
     const { email, password } = req.body;
 
     const user = await User.findOne({ email });
+
+    if (user.isAdmin) {
+      createJWT(res, user._id);
+    }
+
     if (!user) {
       return res
         .status(401)
         .json({ staus: false, message: "Invalid email or password!" });
+    } else {
+      return res
+        .status(201)
+        .json({ staus: true, message: "Successfully logged in." });
     }
 
     if (!user?.isActive) {

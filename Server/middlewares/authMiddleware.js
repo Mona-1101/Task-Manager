@@ -3,7 +3,7 @@ import User from "../models/user.js";
 
 const protectRoute = async (req, res, next) => {
   try {
-    let token = req.cookie.toekn;
+    let token = req.cookies?.token;
 
     if (token) {
       const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
@@ -19,6 +19,10 @@ const protectRoute = async (req, res, next) => {
       };
 
       next();
+    } else {
+      return res
+        .status(401)
+        .json({ staus: false, message: "Not authorised. Try login again." });
     }
   } catch (error) {
     console.log(error);
