@@ -23,7 +23,7 @@ const UserAvatar = () => {
       <div>
         <Menu as="div" className="relative inline-block text-left">
           <div>
-            <Menu.Button className="w-10 h-10 2xl:w-12 2xl:h-12 items-center justify-center rounded-full bg-blue-600">
+            <Menu.Button className="w-10 h-10 2xl:w-12 2xl:h-12 items-center justify-center rounded-full bg-blue-600 cursor-pointer">
               <span className="text-white font-semibold">
                 {getInitials(user?.title)}
               </span>
@@ -45,7 +45,7 @@ const UserAvatar = () => {
                   {({ active }) => (
                     <button
                       onClick={() => setOpen(true)}
-                      className="text-gray-700 group flex w-full items-center rounded-md px-2 py-2 text-base hover:cursor-pointer"
+                      className="text-gray-700 group flex w-full items-center rounded-md px-2 py-2 text-base cursor-pointer"
                     >
                       <FaUser className="mr-2" aria-hidden="true" />
                       Profile
@@ -57,7 +57,7 @@ const UserAvatar = () => {
                     <button
                       onClick={() => setOpenPassword(true)}
                       className={
-                        "text-gray-700 dark:text-gray-300 group flex w-full items-center rounded-md px-2 py-2 text-base hover:cursor-pointer"
+                        "text-gray-700 dark:text-gray-300 group flex w-full items-center rounded-md px-2 py-2 text-base cursor-pointer"
                       }
                     >
                       <FaUserLock className="mr-2" aria-hidden="true" />
@@ -70,7 +70,7 @@ const UserAvatar = () => {
                     <button
                       onClick={logoutHandler}
                       className={
-                        "text-red-600 group flex w-full items-center rounded-md px-2 py-2 text-base hover:cursor-pointer"
+                        "text-red-600 group flex w-full items-center rounded-md px-2 py-2 text-base cursor-pointer"
                       }
                     >
                       <IoLogOutOutline className="mr-2" aria-hidden="true" />

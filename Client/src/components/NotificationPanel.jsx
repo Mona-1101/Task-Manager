@@ -129,7 +129,7 @@ const NotificationPanel = () => {
   return (
     <>
       <Popover className="relative">
-        <PopoverButton className="inline-flex items-center outline-none">
+        <PopoverButton className="inline-flex items-center outline-none cursor-pointer">
           <div className="w-8 h-8 flex items-center justify-center text-gray-800 relative">
             <IoIosNotificationsOutline className="text-2xl" />
             {data?.length > 0 && (
