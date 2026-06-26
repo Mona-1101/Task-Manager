@@ -8,7 +8,13 @@ import {
 import { BiMessageAltDetail } from "react-icons/bi";
 import { toast } from "sonner";
 import clsx from "clsx";
-import { BGS, formatDate, PRIORITYSTYLES, TASK_TYPE } from "../../utils";
+import {
+  BGS,
+  formatDate,
+  getInitials,
+  PRIORITYSTYLES,
+  TASK_TYPE,
+} from "../../utils";
 import { FaList } from "react-icons/fa";
 import Button from "../Button";
 import UserInfo from "../UserInfo";
